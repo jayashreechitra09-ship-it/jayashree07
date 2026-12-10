@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            width: 350px;
+            margin: 50px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>User Registration</h2>
+
+    <form id="myForm" onsubmit="return validateForm()">
+
+        <label>Name:</label>
+        <input type="text" id="name">
+        <span class="error" id="nameError"></span>
+
+        <label>Gender:</label>
+        <select id="gender">
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+        <span class="error" id="genderError"></span>
+
+        <label>Address:</label>
+        <textarea id="address"></textarea>
+        <span class="error" id="addressError"></span>
+
+        <label>Email ID:</label>
+        <input type="text" id="email">
+        <span class="error" id="emailError"></span>
+
+        <label>Phone Number:</label>
+        <input type="text" id="phone">
+        <span class="error" id="phoneError"></span>
+
+        <br><br>
+        <button type="submit">Submit</button>
+
+    </form>
+</div>
+
+<script>
+
+function validateForm() {
+
+    // Get input values
+    let name = document.getElementById("name").value.trim();
+    let gender = document.getElementById("gender").value;
+    let address = document.getElementById("address").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+
+    let valid = true;
+
+    // Clear previous errors
+    document.querySelectorAll(".error").forEach(function(error) {
+        error.innerHTML = "";
+    });
+
+    // Name validation
+    if (name === "") {
+        document.getElementById("nameError").innerHTML =
+            "Name is required";
+        valid = false;
+    } else if (!/^[a-zA-Z ]+$/.test(name)) {
+        document.getElementById("nameError").innerHTML =
+            "Enter a valid name";
+        valid = false;
+    }
+
+    // Gender validation
+    if (gender === "") {
+        document.getElementById("genderError").innerHTML =
+            "Please select gender";
+        valid = false;
+    }
+
+    // Address validation
+    if (address === "") {
+        document.getElementById("addressError").innerHTML =
+            "Address is required";
+        valid = false;
+    }
+
+    // Email validation
+    let emailPattern =
+        /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+    if (email === "") {
+        document.getElementById("emailError").innerHTML =
+            "Email is required";
+        valid = false;
+    } else if (!emailPattern.test(email)) {
+        document.getElementById("emailError").innerHTML =
+            "Enter a valid email";
+        valid = false;
+    }
+
+    // Phone validation (10 digits)
+    let phonePattern = /^[0-9]{10}$/;
+
+    if (phone === "") {
+        document.getElementById("phoneError").innerHTML =
+            "Phone number is required";
+        valid = false;
+    } else if (!phonePattern.test(phone)) {
+        document.getElementById("phoneError").innerHTML =
+            "Enter a valid 10-digit phone number";
+        valid = false;
+    }
+
+    // Final validation
+    if (valid) {
+        alert("Form submitted successfully!");
+        return true;
+    }
+
+    return false;
+}
+
+</script>
+
+</body>
+</html>
